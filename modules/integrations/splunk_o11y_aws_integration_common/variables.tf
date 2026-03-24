@@ -18,6 +18,18 @@ variable "integration_regions" {
   description = "List of regions for the integration."
 }
 
+variable "integration_services" {
+  type        = list(string)
+  description = "List of AWS services to monitor. Empty list imports all supported services."
+  default     = null
+}
+
+variable "use_metric_streams_sync" {
+  type        = bool
+  description = "Whether Splunk manages CloudWatch Metric Streams. Set to false when managing Metric Streams externally."
+  default     = true
+}
+
 variable "splunk_api_url" {
   description = "URL for plunk Observability Cloud API."
   type        = string

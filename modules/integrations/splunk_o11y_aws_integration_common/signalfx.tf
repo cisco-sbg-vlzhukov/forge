@@ -9,9 +9,10 @@ resource "signalfx_aws_integration" "integration" {
   external_id               = signalfx_aws_external_integration.integration.external_id
   role_arn                  = aws_iam_role.splunk_integration.arn
   regions                   = var.integration_regions
+  services                  = var.integration_services
   import_cloud_watch        = true
-  enable_aws_usage          = true
-  use_metric_streams_sync   = true
+  enable_aws_usage          = var.integration_services == null
+  use_metric_streams_sync   = var.use_metric_streams_sync
   enable_check_large_volume = true
 
   depends_on = [time_sleep.wait_30_seconds]

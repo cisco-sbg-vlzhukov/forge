@@ -52,6 +52,7 @@ inputs = {
   # Splunk O11y Integration Configuration
   integration_name       = local.splunk_integration.locals.integration_name
   integration_regions    = local.splunk_integration.locals.integration_regions
+  integration_services   = local.splunk_integration.locals.integration_services
   splunk_api_url         = local.splunk_integration.locals.splunk_api_url
   splunk_organization_id = local.splunk_integration.locals.splunk_organization_id
 
